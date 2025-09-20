@@ -13,6 +13,14 @@
             <button type="submit" class="btn btn-primary">Додати</button>
         </div>
     </form>
+
+    <!-- Фільтри -->
+    <div class="btn-group mb-4">
+        <a href="/?filter=all" class="btn btn-outline-primary {% if filter_type == 'all' %}active{% endif %}">Усі</a>
+        <a href="/?filter=done" class="btn btn-outline-primary {% if filter_type == 'done' %}active{% endif %}">Виконані</a>
+        <a href="/?filter=not_done" class="btn btn-outline-primary {% if filter_type == 'not_done' %}active{% endif %}">Невиконані</a>
+    </div>
+
     <ul class="list-group">
         {% for task in tasks %}
             <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -22,7 +30,7 @@
                     {{ task[1] }}
                 {% endif %}
                 <div>
-                    <a href="/toggle/{{ task[0] }}" class="btn btn-sm btn-warning me-2">Позначити</a>
+                    <a href="/toggle/{{ task[0] }}" class="btn btn-sm btn-warning me-2">Перемкнути</a>
                     <a href="/edit/{{ task[0] }}" class="btn btn-sm btn-info me-2">Редагувати</a>
                     <a href="/delete/{{ task[0] }}" class="btn btn-sm btn-danger" onclick="return confirm('Видалити?')">Видалити</a>
                 </div>
@@ -30,7 +38,7 @@
         {% endfor %}
     </ul>
 
-    <!-- Модальне вікно для редагування (Bootstrap) -->
+    <!-- Модальне вікно для редагування -->
     {% if editing_task %}
     <div class="modal fade show" id="editModal" tabindex="-1" style="display: block;">
         <div class="modal-dialog">

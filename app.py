@@ -19,10 +19,15 @@ def init_db():
 init_db()
 print("Database initialized")
 
-def get_tasks():
+def get_tasks(filter_type='all'):
     conn = sqlite3.connect('todo.db')
     cursor = conn.cursor()
-    cursor.execute('SELECT id, task, done FROM tasks ORDER BY id DESC')
+    if filter_type == 'done':
+        cursor.execute('SELECT id, task, done FROM tasks WHERE done = 1 ORDER BY id DESC')
+    elif filter_type == 'not_done':
+        cursor.execute('SELECT id, task, done FROM tasks WHERE done = 0 ORDER BY id DESC')
+    else:
+        cursor.execute('SELECT id, task, done FROM tasks ORDER BY id DESC')
     tasks = cursor.fetchall()
     conn.close()
     return tasks
@@ -70,10 +75,11 @@ def index():
         if task:
             add_task(task)
         return redirect('/')
-    tasks = get_tasks()
+    filter_type = request.args.get('filter', 'all')
+    tasks = get_tasks(filter_type)
     editing_task = request.args.get('editing_task', None)
     task_id = request.args.get('task_id', None)
-    return render_template('index.html', tasks=tasks, editing_task=editing_task, task_id=task_id)
+    return render_template('index.html', tasks=tasks, editing_task=editing_task, task_id=task_id, filter_type=filter_type)
 
 @app.route('/toggle/<int:task_id>')
 def toggle(task_id):
